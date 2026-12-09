@@ -991,7 +991,7 @@ export function DynamicResourceView({
                   {canDelete && !viewingDeleted && (
                     deleteConfirm ? (
                       <>
-                        <span className="muted">Delete {bulkDeleteNames(selectedItems)}?</span>
+                        <span className="muted">Delete {bulkDeleteNames(selectedItems)}?{schema?.deleteWarning && ` ${schema.deleteWarning}`}</span>
                         <button
                           className="button danger"
                           type="button"

@@ -10,6 +10,7 @@ import {
 } from '@aws-sdk/client-secrets-manager'
 import {AwsSecretsAdapter} from './AwsSecretsAdapter'
 import {ValidationError} from '../cloud-spi/errors'
+import {awsSecretsSchema} from '../cloud-spi/secretsSchema'
 
 const CREATED = new Date('2026-07-01T10:00:00.000Z')
 
@@ -155,6 +156,10 @@ describe('AwsSecretsAdapter', () => {
         const command = sent[0] as DeleteSecretCommand
         expect(command.input.SecretId).toBe('api-key')
         expect(command.input.ForceDeleteWithoutRecovery).toBe(true)
+    })
+
+    test('the schema warns every delete confirmation that there is no recovery window', () => {
+        expect(awsSecretsSchema().deleteWarning).toBe('It is deleted immediately, with no recovery window.')
     })
 
     test('reveals a text value with its version, only when asked', async () => {

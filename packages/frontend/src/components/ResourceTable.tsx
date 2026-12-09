@@ -178,7 +178,7 @@ export function ResourceTable({
                             className="table-confirm-actions"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <span>Delete {displayNameOf(resource)}?</span>
+                            <span>Delete {displayNameOf(resource)}?{schema.deleteWarning && ` ${schema.deleteWarning}`}</span>
                             <button
                               className="button danger compact"
                               type="button"

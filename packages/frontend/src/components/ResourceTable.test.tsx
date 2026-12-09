@@ -163,3 +163,24 @@ describe("ResourceTable a resource that refuses delete", () => {
     expect(boxes[0]).toHaveAttribute("title", "An AWS managed key cannot be scheduled for deletion.");
   });
 });
+
+describe("ResourceTable delete confirmation", () => {
+  it("adds the schema's delete warning to the row confirmation", async () => {
+    const user = userEvent.setup();
+    const warned: ServiceSchema = { ...schema, deleteWarning: "It is deleted immediately, with no recovery window." };
+    render(<ResourceTable schema={warned} resources={resources} onSelect={vi.fn()} onDelete={vi.fn()} />);
+
+    await user.click(screen.getByRole("button", { name: "Delete ux-assets" }));
+
+    expect(screen.getByText("Delete ux-assets? It is deleted immediately, with no recovery window.")).toBeDefined();
+  });
+
+  it("asks only the plain question when the schema has no warning", async () => {
+    const user = userEvent.setup();
+    render(<ResourceTable schema={schema} resources={resources} onSelect={vi.fn()} onDelete={vi.fn()} />);
+
+    await user.click(screen.getByRole("button", { name: "Delete ux-assets" }));
+
+    expect(screen.getByText("Delete ux-assets?")).toBeDefined();
+  });
+});

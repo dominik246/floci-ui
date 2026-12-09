@@ -195,4 +195,6 @@ export interface ServiceSchema {
      */
     pairings?: PairingRule[]
     notice?: string
+    /** Said in every delete confirmation, for a delete that cannot be undone where the provider would allow it. */
+    deleteWarning?: string
 }

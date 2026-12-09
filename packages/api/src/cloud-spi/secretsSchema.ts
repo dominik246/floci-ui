@@ -137,6 +137,8 @@ export function awsSecretsSchema(): ServiceSchema {
         service: 'secrets',
         displayName: 'AWS Secrets Manager',
         resourceName: 'secrets',
+        // The adapter deletes without the recovery window AWS defaults to (see AwsSecretsAdapter.delete).
+        deleteWarning: 'It is deleted immediately, with no recovery window.',
         fields: [
             {name: 'secretName', label: 'Secret name', type: 'text', required: true},
             {name: 'description', label: 'Description', type: 'text', required: false},

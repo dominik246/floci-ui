@@ -310,6 +310,8 @@ export interface ServiceSchema {
     pairings?: PairingRule[]
     /** A standing caveat shown above the list, for what the local runtime emulates but does not do. */
     notice?: string
+    /** Said in every delete confirmation, for a delete that cannot be undone where the provider would allow it. */
+    deleteWarning?: string
 }
 
 export type KnownResourceType =
